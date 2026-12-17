@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E161E">
+<title>CPRE · Anatomia Fluoroscópica</title>
+<meta name="claude:search" content="Atlas interativo de fluoroscopia de CPRE com sete casos e cinco trilhas de aulas (fundamentos com checklist pré-CPRE, masterclasses de cálculos biliares, próteses biliares e terapia pancreática, e CPRE em anatomia alterada), marcadores numerados sobre colangiogramas e pancreatogramas, régua baseada no duodenoscópio de 12 mm, pérolas e quiz de marcos anatômicos. Visual escuro de sala de raio-X, em português. Também chamado de atlas de colangiografia endoscópica.">
+<link rel="artifact-thumbnail" href="img/caso1.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --bg:#0E161E;--bg2:#15212C;--bg3:#1C2B38;--line:#2A3B4A;--tx:#E8EEF2;--tx2:#9DB0BF;--ac:#4FC3B5;
+  --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header.top{position:sticky;top:0;z-index:20;background:rgba(14,22,30,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
+header.top h1{font-family:var(--serif);font-weight:600;font-size:19px;margin:0;line-height:1.2;flex:1}
+header.top .back{width:36px;height:36px;border-radius:10px;background:var(--bg3);display:none;align-items:center;justify-content:center;font-size:20px}
+header.top.sub .back{display:flex}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+main{max-width:860px;margin:0 auto;padding:16px 16px calc(96px + var(--safe-b))}
+.view{display:none}.view.on{display:block}
+.hero{padding:8px 0 18px}
+.hero h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;margin:6px 0 8px}
+.hero p{color:var(--tx2);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:active{transform:scale(.98)}.card:hover{border-color:#3d5568}
+.card .thumb{height:150px;background:#000 center/cover no-repeat;position:relative}
+.card .num{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.65);padding:2px 8px;border-radius:6px}
+.card .body{padding:12px 14px 14px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:17px;margin:0 0 4px;line-height:1.25}
+.card .meta{font-size:13px;color:var(--tx2)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{width:10px;height:10px;border-radius:50%}
+/* Viewer */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tbtn{background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px}
+.tbtn.on{background:var(--ac);color:#06201C;border-color:var(--ac)}
+.stage{position:relative;background:#000;border-radius:14px;overflow:hidden;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.stage img{display:block;width:100%;height:auto;pointer-events:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:500;color:#081015;border:2px solid rgba(0,0,0,.55);box-shadow:0 0 0 2px rgba(255,255,255,.25),0 2px 8px rgba(0,0,0,.6);z-index:3;transition:transform .15s,opacity .2s}
+.mk.sel{transform:translate(-50%,-50%) scale(1.3);box-shadow:0 0 0 3px #fff,0 0 18px rgba(255,255,255,.6);z-index:5}
+.mk.sel::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid currentColor;animation:ping 1.2s ease-out infinite;color:#fff}
+@keyframes ping{from{opacity:.8;transform:scale(.8)}to{opacity:0;transform:scale(1.6)}}
+.lbl{position:absolute;z-index:4;font-size:12px;font-weight:500;background:rgba(8,14,20,.82);border-left:3px solid;padding:2px 7px;border-radius:4px;white-space:nowrap;pointer-events:none;transform:translate(18px,-50%)}
+.lbl.left{transform:translate(calc(-100% - 18px),-50%);border-left:0;border-right:3px solid}
+.stage.hide .mk,.stage.hide .lbl{opacity:0;pointer-events:none}
+.stage.hidelbl .lbl{display:none}
+.info{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;min-height:64px}
+.info .t{font-weight:600;display:flex;align-items:center;gap:8px}
+.info .d{color:var(--tx2);font-size:14px;margin-top:2px}
+.dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+.legend{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.legend button{width:100%;display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;text-align:left;font-size:15px}
+.legend button.sel{border-color:#fff}
+.legend .n{font-family:var(--mono);font-size:12px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#081015;font-weight:500;flex:0 0 22px}
+.legend .c{font-size:12px;color:var(--tx2);margin-left:auto;text-align:right}
+h4.sec{font-family:var(--serif);font-weight:600;font-size:20px;margin:24px 0 8px}
+ol.narr{margin:0;padding-left:20px}ol.narr li{margin:6px 0;color:#d5dee5}
+.measure{font-family:var(--mono);font-size:14px;background:#0A2622;border:1px solid #1f6158;color:#bff3ea;border-radius:12px;padding:10px 12px;margin-top:10px;display:none}
+.measure.on{display:block}
+.measure b{font-size:20px;color:#fff}
+.nav2{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
+.nav2 button{flex:1;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:500}
+.nav2 button:disabled{opacity:.35}
+/* Pérolas */
+.pearl{background:var(--bg2);border:1px solid var(--line);border-left:4px solid;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.pearl h3{margin:0 0 2px;font-size:16px;font-weight:600}
+.pearl p{margin:0;color:var(--tx2);font-size:14px}
+.catrow{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 16px;font-size:13px;color:var(--tx2)}
+.catrow span{display:flex;align-items:center;gap:6px}
+/* Quiz */
+.qhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.qprompt{font-family:var(--serif);font-size:22px;font-weight:600;margin:4px 0 10px;line-height:1.25}
+.score{font-family:var(--mono);font-size:14px;color:var(--tx2)}
+.qfb{min-height:26px;font-weight:500;margin-top:10px}
+.ok{color:#6fe3a5}.bad{color:#ff8a8a}
+.big{display:block;width:100%;background:var(--ac);color:#06201C;font-weight:600;border-radius:12px;padding:14px;margin-top:12px;font-size:16px}
+.mk.q{background:#fff !important}
+.mk.good{background:#6fe3a5 !important}.mk.wrong{background:#ff8a8a !important}
+/* Tabbar */
+.caps{display:grid;gap:10px}
+.cap{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:left}
+.cap img{width:96px;height:54px;object-fit:cover;border-radius:8px;background:#fff;flex:0 0 96px}
+.cap .n{font-family:var(--mono);font-size:11px;color:var(--tx2)}.cap h3{margin:0;font-size:15px;font-weight:600;line-height:1.3}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:14px}
+.car img{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:14px;background:#fff;display:block}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ac)}
+ul.bul{padding-left:20px;margin:12px 0}ul.bul li{margin:8px 0;color:#d5dee5}ul.bul b{color:#fff}
+.chk{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ac);margin:2px 0 0;flex:0 0 22px}
+.chk .d{font-size:13px;color:var(--tx2)}.chk.done{border-color:#1f6158;background:#0A2622}
+.ouro{background:#2a2410;border:1px solid #6b5a1c;border-left:4px solid #E6D36A;border-radius:12px;padding:12px 14px;margin:8px 0 4px}
+.ouro .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#E6D36A;text-transform:uppercase;margin-bottom:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.res{background:#0A2622;border:1px solid #1f6158;border-radius:12px;padding:14px;margin-top:4px}
+.res b{font-family:var(--serif);font-size:26px;color:#fff;display:block}
+table.mini{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}table.mini th,table.mini td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+table.mini th{background:var(--bg3);font-weight:600}table.mini td.on{background:#0A2622;color:#bff3ea;font-weight:600}
+.chkst{font-family:var(--mono);font-size:14px;margin:8px 0}
+.opts{display:grid;gap:8px}.opts button{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;font-size:15px}
+.opts button.good{border-color:#6fe3a5;background:#0d2a1d}.opts button.wrong{border-color:#ff8a8a;background:#2a1212}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:none;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
+.zoom.on{display:block}.zoom img{display:block;width:100%;height:auto;margin:auto;position:relative;top:50%;transform:translateY(-50%)}
+.zoom.big img{width:220%;top:0;transform:none}
+.zoom .x{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;z-index:61}
+.zoom .h{position:fixed;bottom:calc(16px + var(--safe-b));left:0;right:0;text-align:center;font-size:12px;color:#aaa;pointer-events:none}
+.car img{cursor:zoom-in}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(14,22,30,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + var(--safe-b))}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--tx2);padding:6px 0;border-radius:10px}
+nav.tabs button.on{color:var(--ac)}
+nav.tabs svg{width:22px;height:22px}
+.about p{color:#d5dee5}.about .small{font-size:13px;color:var(--tx2)}
+a{color:var(--ac)}
+</style>
+</head>
+<body>
+<header class="top" id="hdr">
+  <button class="back" id="back" aria-label="Voltar">‹</button>
+  <div style="flex:1"><div class="eyebrow" id="hdrEye">CPRE · Fluoroscopia</div><h1 id="hdrTitle">Anatomia e marcos</h1></div>
+</header>
+<main>
+  <section class="view on" id="v-casos">
+    <div class="hero">
+      <div class="eyebrow">Revisão de imagens · Dr. David Diehl</div>
+      <h2>Anatomia fluoroscópica na CPRE</h2>
+      <p>7 casos com marcos interativos e régua de 12 mm, mais cinco trilhas de aulas (fundamentos, masterclasses de cálculos, próteses e pâncreas, e anatomia alterada), pérolas e quiz.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="view" id="v-caso">
+    <div class="eyebrow" id="cTempo"></div>
+    <div style="color:var(--tx2);font-size:14px" id="cSub"></div>
+    <div class="toolbar">
+      <button class="tbtn" id="bLbl">Todos os rótulos</button>
+      <button class="tbtn" id="bHide">Ocultar marcos</button>
+      <button class="tbtn" id="bEstudo">Modo estudo</button>
+      <button class="tbtn" id="bRegua">📏 Régua 12 mm</button>
+    </div>
+    <div class="stage" id="stage"><img id="cImg" alt=""><svg id="svg"></svg></div>
+    <div class="measure" id="measure"></div>
+    <div class="info" id="info"><div class="d">Toque em um marco na imagem ou na lista.</div></div>
+    <ul class="legend" id="legend"></ul>
+    <h4 class="sec">O que o Dr. Diehl explica</h4>
+    <ol class="narr" id="narr"></ol>
+    <div class="nav2"><button id="prev">‹ Caso anterior</button><button id="next">Próximo caso ›</button></div>
+  </section>
+
+  <section class="view" id="v-aula">
+    <div class="hero"><div class="eyebrow">Cinco trilhas</div><h2>Aulas</h2><p>Fundamentos do procedimento, três masterclasses com casos reais (cálculos biliares, próteses biliares e terapia pancreática) e CPRE em anatomia alterada.</p></div>
+    <h4 class="sec" style="margin-top:4px">Fundamentos da CPRE</h4>
+    <p style="color:var(--tx2);margin:-4px 0 12px;font-size:14px">Dr. G. S. Raju · MD Anderson</p>
+    <div class="caps" id="caps"></div>
+    <h4 class="sec">Masterclass: cálculos biliares</h4>
+    <p style="color:var(--tx2);margin:-4px 0 12px;font-size:14px">Dr. David Diehl e Dra. Jennifer Phan · ERCP Voices of Experience, parte 2 (Olympus)</p>
+    <div class="caps" id="capsC"></div>
+    <h4 class="sec">Masterclass: próteses biliares</h4>
+    <p style="color:var(--tx2);margin:-4px 0 12px;font-size:14px">Dr. David Diehl e Dr. Todd Baron · ERCP Voices of Experience, parte 4 (Olympus)</p>
+    <div class="caps" id="capsS"></div>
+    <h4 class="sec">Masterclass: terapia pancreática</h4>
+    <p style="color:var(--tx2);margin:-4px 0 12px;font-size:14px">Dr. David Diehl e Dr. James Buxbaum · ERCP Voices of Experience, parte 3 (Olympus)</p>
+    <div class="caps" id="capsP"></div>
+    <h4 class="sec">CPRE em anatomia cirurgicamente alterada</h4>
+    <p style="color:var(--tx2);margin:-4px 0 12px;font-size:14px">Dr. Simon K. Lo · Cedars-Sinai · Association of Women Endoscopists</p>
+    <div class="caps" id="capsA"></div>
+  </section>
+
+  <section class="view" id="v-cap">
+    <div class="eyebrow" id="capTempo"></div>
+    <div class="car" id="car" style="margin-top:10px"></div>
+    <div class="dots" id="dots"></div>
+    <ul class="bul" id="capItens"></ul>
+    <div id="capOuro"></div>
+    <div id="capTool"></div>
+    <div id="capChk"></div>
+    <div class="nav2"><button id="cprev">‹ Anterior</button><button id="cnext">Próximo ›</button></div>
+  </section>
+
+  <section class="view" id="v-perolas">
+    <div class="hero"><div class="eyebrow">Para levar para a sala</div><h2>Pérolas</h2></div>
+    <div class="catrow" id="catrow"></div>
+    <div id="pearls"></div>
+  </section>
+
+  <section class="view" id="v-quiz">
+    <div class="qhead"><div class="eyebrow" id="qCase"></div><div class="score" id="qScore"></div></div>
+    <div class="qprompt" id="qPrompt"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="stage" id="qStage" style="max-width:calc(62vh * .65)"><img id="qImg" alt=""></div>
+    <div class="qfb" id="qFb"></div>
+    <button class="big" id="qNext" style="display:none">Próxima</button>
+  </section>
+
+  <section class="view about" id="v-sobre">
+    <div class="hero"><div class="eyebrow">Fonte</div><h2>Sobre</h2></div>
+    <p>Conteúdo baseado no vídeo <b>“ERCP Fluoroscopy Image Review — Anatomy and Landmarks”</b>, apresentado pelo Dr. David Diehl (Cook Medical Endoscopy Channel). Imagens: cortesia Dr. David Diehl, Geisinger Medical Center, Danville, PA.</p>
+    <p>A aba <b>Aula</b> baseia-se no vídeo <b>“HCC 1474-4 ERCP”</b>, de G. S. Raju, MD, FACP, FASGE, FACG (The University of Texas MD Anderson Cancer Center); ilustrações reproduzidas do vídeo.</p>
+    <p>A trilha <b>Masterclass: próteses biliares</b> baseia-se em <b>“ERCP Voices of Experience — Part 4: Biliary Stenting Masterclass”</b> (Endoscopy Now / Olympus), com Dr. David Diehl e Dr. Todd Baron; slides e imagens reproduzidos do vídeo. Menções a produtos refletem a opinião dos palestrantes em evento patrocinado.</p>
+    <p>A trilha <b>Masterclass: cálculos biliares</b> baseia-se em <b>“ERCP Voices of Experience — Part 2: Biliary Stone Management”</b> (Endoscopy Now / Olympus), com Dr. David Diehl e Dra. Jennifer Phan (Hoag); slides e imagens reproduzidos do vídeo.</p>
+    <p>A trilha <b>Masterclass: terapia pancreática</b> baseia-se em <b>“ERCP Voices of Experience — Part 3: Pancreatic Endotherapy”</b> (Endoscopy Now / Olympus), com Dr. David Diehl e Dr. James Buxbaum (USC); slides e imagens reproduzidos do vídeo.</p>
+    <p>A trilha <b>CPRE em anatomia cirurgicamente alterada</b> baseia-se na aula <b>“ERCP in Surgically Altered Anatomy”</b>, de Simon K. Lo, MD (Cedars-Sinai), para a Association of Women Endoscopists; slides reproduzidos do vídeo.</p>
+    <p>A narração foi transcrita automaticamente, traduzida e resumida. A posição dos marcadores foi definida a partir do cursor do apresentador e da anatomia visível — é aproximada.</p>
+    <p><b>Régua 12 mm:</b> toque nas duas bordas do duodenoscópio (calibração) e depois nas duas bordas do ducto. O app estima o calibre por proporção. É uma estimativa: ignora magnificação diferencial e obliquidade.</p>
+    <p class="small">Material educacional para uso pessoal. Não substitui diretrizes, laudo radiológico ou julgamento clínico. O apresentador declarou ser consultor remunerado da Cook Medical à época do vídeo.</p>
+  </section>
+</main>
+<div class="zoom" id="zoom"><button class="x" id="zx" aria-label="Fechar">×</button><img id="zimg" alt=""><div class="h">Toque na imagem para ampliar/reduzir</div></div>
+<nav class="tabs" id="tabs">
+  <button data-v="casos" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Casos</button>
+  <button data-v="aula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg>Aulas</button>
+  <button data-v="perolas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Pérolas</button>
+  <button data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg>Quiz</button>
+  <button data-v="sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Sobre</button>
+</nav>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const hdr=$("#hdr");
+let showLbl=innerWidth>=700, cur=null, selIdx=-1, estudo=false, revealed=new Set(), regua=null;
+
+function show(v,sub){
+  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+  hdr.classList.toggle("sub",!!sub);
+  if(!sub) document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  window.scrollTo(0,0);
+}
+const titles={aula:["CPRE","Aulas"],casos:["CPRE · Fluoroscopia","Anatomia e marcos"],perolas:["CPRE","Pérolas"],quiz:["CPRE","Quiz"],sobre:["CPRE","Sobre"]};
+function setHdr(e,t){$("#hdrEye").textContent=e;$("#hdrTitle").textContent=t}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v; setHdr(...titles[v]); show(v); if(v==="quiz"&&!qState) startQuiz(); history.replaceState(null,"","#"+v);
+});
+$("#back").onclick=()=>{ const v=$("#v-cap").classList.contains("on")?"aula":"casos"; document.querySelector(`#tabs button[data-v=${v}]`).click(); };
+
+// grid
+$("#grid").innerHTML=CASOS.map(c=>{
+  const cats=[...new Set(c.pontos.map(p=>p.cat))];
+  return `<button class="card" data-id="${c.id}"><div class="thumb" style="background-image:url(${c.img})"><span class="num">CASO ${c.id}</span></div>
+  <div class="body"><h3>${c.titulo}</h3><div class="meta">${c.pontos.length} marcos · ${c.tempo}</div>
+  <div class="chips">${cats.map(k=>`<span class="chip" title="${CATS[k].nome}" style="background:${CATS[k].cor}"></span>`).join("")}</div></div></button>`}).join("");
+document.querySelectorAll(".card").forEach(b=>b.onclick=()=>openCase(+b.dataset.id));
+
+function openCase(id){
+  cur=CASOS.find(c=>c.id===id); selIdx=-1; revealed=new Set(); stopRegua();
+  setHdr("Caso "+cur.id+" de "+CASOS.length,cur.titulo);
+  $("#cTempo").textContent="Vídeo "+cur.tempo; $("#cSub").textContent=cur.subtitulo;
+  $("#stage").style.maxWidth=`calc(72vh * ${cur.w/cur.h})`;
+  $("#cImg").src=cur.img; $("#cImg").alt=cur.titulo;
+  $("#svg").setAttribute("viewBox",`0 0 ${cur.w} ${cur.h}`); $("#svg").innerHTML="";
+  renderMarkers(); renderLegend();
+  $("#narr").innerHTML=cur.resumo.map(t=>`<li>${t}</li>`).join("");
+  $("#info").innerHTML=`<div class="d">Toque em um marco na imagem ou na lista.</div>`;
+  $("#prev").disabled=cur.id===1; $("#next").disabled=cur.id===CASOS.length;
+  show("caso",true); history.replaceState(null,"","#caso"+id);
+}
+$("#prev").onclick=()=>openCase(cur.id-1); $("#next").onclick=()=>openCase(cur.id+1);
+
+function renderMarkers(){
+  const st=$("#stage"); st.querySelectorAll(".mk,.lbl").forEach(e=>e.remove());
+  cur.pontos.forEach((p,i)=>{
+    const col=CATS[p.cat].cor, x=p.x/cur.w*100, y=p.y/cur.h*100;
+    const m=document.createElement("button"); m.className="mk"+(i===selIdx?" sel":"");
+    m.style.left=x+"%"; m.style.top=y+"%"; m.style.background=col; m.textContent=i+1;
+    m.setAttribute("aria-label",p.nome);
+    m.onclick=e=>{e.stopPropagation(); if(regua) return; select(i)};
+    st.appendChild(m);
+    if((showLbl||i===selIdx)&&(!estudo||revealed.has(i))){
+      const l=document.createElement("div"); l.className="lbl"+(x>50?" left":"");
+      l.style.left=x+"%"; l.style.top=y+"%"; l.style.borderColor=col; l.textContent=p.nome; st.appendChild(l);
+    }
+  });
+}
+function renderLegend(){
+  $("#legend").innerHTML=cur.pontos.map((p,i)=>{
+    const hid=estudo&&!revealed.has(i);
+    return `<li><button data-i="${i}" class="${i===selIdx?"sel":""}"><span class="n" style="background:${CATS[p.cat].cor}">${i+1}</span>
+    <span>${hid?"<span style='color:var(--tx2)'>• • • toque para revelar</span>":p.nome}</span><span class="c">${hid?"":CATS[p.cat].nome}</span></button></li>`}).join("");
+  document.querySelectorAll("#legend button").forEach(b=>b.onclick=()=>select(+b.dataset.i));
+}
+function select(i){
+  selIdx=i; if(estudo) revealed.add(i);
+  const p=cur.pontos[i];
+  $("#info").innerHTML=`<div class="t"><span class="dot" style="background:${CATS[p.cat].cor}"></span>${i+1}. ${p.nome}</div><div class="d">${p.desc}</div>`;
+  renderMarkers(); renderLegend();
+}
+$("#bLbl").onclick=e=>{showLbl=!showLbl;e.currentTarget.classList.toggle("on",showLbl);renderMarkers()};
+$("#bLbl").classList.toggle("on",showLbl);
+$("#bHide").onclick=e=>{e.currentTarget.classList.toggle("on");$("#stage").classList.toggle("hide")};
+$("#bEstudo").onclick=e=>{estudo=!estudo;revealed=new Set();selIdx=-1;e.currentTarget.classList.toggle("on",estudo);
+  $("#info").innerHTML=`<div class="d">${estudo?"Modo estudo: tente nomear cada marco e toque para conferir.":"Toque em um marco na imagem ou na lista."}</div>`;renderMarkers();renderLegend()};
+
+// Régua 12 mm
+$("#bRegua").onclick=()=>{ if(regua) stopRegua(); else startRegua(); };
+function startRegua(){
+  regua={pts:[]}; $("#bRegua").classList.add("on"); $("#stage").classList.add("hide");
+  $("#measure").classList.add("on"); $("#svg").innerHTML=""; msg();
+}
+function stopRegua(){
+  regua=null; $("#bRegua").classList.remove("on"); $("#stage").classList.remove("hide"); $("#bHide").classList.remove("on");
+  $("#measure").classList.remove("on"); $("#svg").innerHTML="";
+}
+function msg(){
+  const n=regua.pts.length, m=$("#measure");
+  if(n<2) m.innerHTML=`Passo 1/2 · toque nas <b style="font-size:inherit">duas bordas do duodenoscópio</b> (${n}/2)`;
+  else if(n<4) m.innerHTML=`Passo 2/2 · toque nas <b style="font-size:inherit">duas bordas do ducto</b> (${n-2}/2)`;
+  else{
+    const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]); const r=d(regua.pts[2],regua.pts[3])/d(regua.pts[0],regua.pts[1]);
+    const mm=12*r;
+    const interp=mm>12?"maior que o aparelho → dilatado":mm>10?"limítrofe/dilatado (>10 mm)":mm>7?"até 10 mm: aceitável pós-colecistectomia":"dentro do normal";
+    m.innerHTML=`Calibre estimado <b>${mm.toFixed(1)} mm</b> · ${interp}<br><span style="font-size:12px;opacity:.8">Toque de novo para medir outro ducto · botão Régua para sair</span>`;
+  }
+}
+$("#stage").addEventListener("click",e=>{
+  if(!regua) return;
+  const r=$("#stage").getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*cur.w, y=(e.clientY-r.top)/r.height*cur.h;
+  if(regua.pts.length>=4) regua.pts=regua.pts.slice(0,2);
+  regua.pts.push([x,y]); drawRegua(); msg();
+});
+function drawRegua(){
+  const P=regua.pts, s=cur.w/400; let h="";
+  const col=i=>i<2?"#B7C4D1":"#4FC3B5";
+  P.forEach((p,i)=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${5*s}" fill="${col(i)}" stroke="#000" stroke-width="${1.5*s}"/>`);
+  if(P.length>=2) h=`<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[1][0]}" y2="${P[1][1]}" stroke="#B7C4D1" stroke-width="${2.5*s}"/>`+h;
+  if(P.length>=4) h=`<line x1="${P[2][0]}" y1="${P[2][1]}" x2="${P[3][0]}" y2="${P[3][1]}" stroke="#4FC3B5" stroke-width="${2.5*s}"/>`+h;
+  $("#svg").innerHTML=h;
+}
+
+// Pérolas
+$("#catrow").innerHTML=Object.values(CATS).map(c=>`<span><i class="dot" style="background:${c.cor}"></i>${c.nome}</span>`).join("");
+$("#pearls").innerHTML=PEROLAS.map(p=>`<div class="pearl" style="border-left-color:${CATS[p.cat].cor}"><h3>${p.t}</h3><p>${p.d}</p></div>`).join("");
+
+// Quiz
+let qState=null;
+function startQuiz(){
+  const img=[]; CASOS.forEach(c=>c.pontos.forEach((p,i)=>{ if(p.cat!=="esc"||/12 mm/.test(p.nome)) img.push({t:"img",c,i}) }));
+  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  const q=sh([...sh(img).slice(0,7),...sh(MCQ.map(m=>({t:"mcq",m}))).slice(0,3)]);
+  qState={q,k:0,ok:0,done:false}; nextQ();
+}
+function finish(right,msg){
+  const s=qState; s.answered=true; if(right) s.ok++;
+  $("#qFb").innerHTML=msg; $("#qScore").textContent=`${s.ok} acertos`;
+  $("#qNext").textContent=s.k===s.q.length-1?"Ver resultado":"Próxima"; $("#qNext").style.display="block";
+}
+function nextQ(){
+  const s=qState, st=$("#qStage"), op=$("#qOpts");
+  op.innerHTML=""; st.querySelectorAll(".mk").forEach(e=>e.remove());
+  if(s.k>=s.q.length){
+    $("#qCase").textContent="Resultado"; $("#qScore").textContent="";
+    $("#qPrompt").textContent=`Você acertou ${s.ok} de ${s.q.length}.`;
+    st.style.display="none"; $("#qFb").textContent=s.ok>=8?"Excelente.":"Revise os casos e a aula e tente de novo.";
+    $("#qNext").textContent="Novo quiz"; $("#qNext").style.display="block"; s.done=true; return;
+  }
+  const it=s.q[s.k]; s.answered=false; $("#qFb").textContent=""; $("#qNext").style.display="none";
+  $("#qScore").textContent=`${s.ok} acertos`;
+  if(it.t==="mcq"){
+    st.style.display="none"; $("#qCase").textContent=`Pergunta ${s.k+1}/${s.q.length} · Aula`;
+    $("#qPrompt").textContent=it.m.q;
+    const ord=it.m.ops.map((o,i)=>i).sort(()=>Math.random()-.5);
+    op.innerHTML=ord.map(i=>`<button data-i="${i}">${it.m.ops[i]}</button>`).join("");
+    op.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      if(s.answered) return; const i=+b.dataset.i, r=i===it.m.c;
+      b.classList.add(r?"good":"wrong"); if(!r) op.querySelector(`[data-i="${it.m.c}"]`).classList.add("good");
+      finish(r,(r?'<span class="ok">Correto.</span> ':'<span class="bad">Não.</span> ')+it.m.e);
+    });
+    return;
+  }
+  const c=it.c, i=it.i;
+  st.style.display="block"; $("#qCase").textContent=`Pergunta ${s.k+1}/${s.q.length} · Caso ${c.id}`;
+  $("#qPrompt").textContent="Toque em: "+c.pontos[i].nome;
+  $("#qImg").src=c.img; st.style.maxWidth=`calc(62vh * ${c.w/c.h})`;
+  c.pontos.forEach((p,j)=>{
+    const m=document.createElement("button"); m.className="mk q"; m.style.left=p.x/c.w*100+"%"; m.style.top=p.y/c.h*100+"%";
+    m.onclick=()=>{
+      if(s.answered) return; const right=j===i;
+      m.classList.add(right?"good":"wrong"); if(!right) st.children[i+1].classList.add("good");
+      finish(right,right?`<span class="ok">Correto.</span> ${p.desc}`:`<span class="bad">Não — isso é ${p.nome}.</span> O marco correto está em verde.`);
+    };
+    st.appendChild(m);
+  });
+}
+$("#qNext").onclick=()=>{ if(qState.done) startQuiz(); else {qState.k++; nextQ();} };
+
+// rota inicial
+// Aula
+const im=n=>`img/${n}.jpg`;
+const capHtml=c=>`<button class="cap" data-id="${c.id}"><img src="${im(c.imgs[0])}" alt="" loading="lazy"><div><div class="n">CAPÍTULO ${c.id%100} · ${c.tempo}</div><h3>${c.titulo}</h3></div></button>`;
+$("#capsS").innerHTML=STENT.map(capHtml).join("");
+$("#capsC").innerHTML=CALC.map(capHtml).join("");
+$("#capsP").innerHTML=PANC.map(capHtml).join("");
+$("#capsA").innerHTML=ALT.map(capHtml).join("");
+$("#caps").innerHTML=AULA.map(c=>`<button class="cap" data-id="${c.id}"><img src="${im(c.imgs[0])}" alt="" loading="lazy"><div><div class="n">CAPÍTULO ${c.id} · ${c.tempo}</div><h3>${c.titulo}</h3></div></button>`).join("");
+document.querySelectorAll(".cap").forEach(b=>b.onclick=()=>openCap(+b.dataset.id));
+let cap=null;
+function loadChk(){try{return JSON.parse(localStorage.getItem("cpre-chk")||"{}")}catch(e){return {}}}
+function saveChk(o){try{localStorage.setItem("cpre-chk",JSON.stringify(o))}catch(e){}}
+function renderChk(){
+  const st=loadChk(), n=CHECKLIST.filter(c=>st[c.id]).length;
+  $("#capChk").innerHTML=`<div class="chkst">${n}/${CHECKLIST.length} itens conferidos${n===CHECKLIST.length?" · pronto para a CPRE":""}</div>`+
+   CHECKLIST.map(c=>`<label class="chk${st[c.id]?" done":""}"><input type="checkbox" data-id="${c.id}" ${st[c.id]?"checked":""}><div><div style="font-weight:600">${c.t}</div><div class="d">${c.d}</div></div></label>`).join("")+
+   `<button class="tbtn" id="chkReset" style="margin-top:6px">Limpar checklist</button>`;
+  document.querySelectorAll("#capChk input").forEach(i=>i.onchange=()=>{const o=loadChk();o[i.dataset.id]=i.checked;saveChk(o);renderChk()});
+  $("#chkReset").onclick=()=>{saveChk({});renderChk()};
+}
+let comp={l:0,t:0};
+function renderComp(){
+  const C=COMPRIMENTO;
+  $("#capTool").innerHTML=`<h4 class="sec">Seletor de comprimento</h4>
+  <div class="eyebrow">Localização da estenose</div><div class="seg">${C.locais.map((l,i)=>`<button class="tbtn${i===comp.l?" on":""}" data-l="${i}">${l}</button>`).join("")}</div>
+  <div class="eyebrow">Tipo de prótese</div><div class="seg">${C.tipos.map((l,i)=>`<button class="tbtn${i===comp.t?" on":""}" data-t="${i}">${l}</button>`).join("")}</div>
+  <div class="res"><span class="eyebrow" style="color:#8fd9cd">Sugestão (Diehl)</span><b>${C.tab[comp.l][comp.t]}</b></div>
+  <table class="mini"><tr><th></th>${C.tipos.map(t=>`<th>${t}</th>`).join("")}</tr>${C.locais.map((l,i)=>`<tr><th>${l}</th>${C.tab[i].map((v,j)=>`<td class="${i===comp.l&&j===comp.t?"on":""}">${v}</td>`).join("")}</tr>`).join("")}</table>
+  <p style="font-size:12px;color:var(--tx2)">Referência prática do palestrante; individualize conforme anatomia (CEP e pós-Whipple têm ductos mais curtos).</p>`;
+  document.querySelectorAll("#capTool [data-l]").forEach(b=>b.onclick=()=>{comp.l=+b.dataset.l;renderComp()});
+  document.querySelectorAll("#capTool [data-t]").forEach(b=>b.onclick=()=>{comp.t=+b.dataset.t;renderComp()});
+}
+function openCap(id){
+  const L=id>400?ALT:id>300?PANC:id>200?CALC:id>100?STENT:AULA; cap=L.find(c=>c.id===id); cap.L=L; const k=L.indexOf(cap);
+  setHdr((id>400?"Anatomia alterada":id>300?"Pâncreas":id>200?"Cálculos":id>100?"Próteses":"Fundamentos")+" · capítulo "+(k+1)+" de "+L.length,cap.titulo);
+  $("#capTempo").textContent="Vídeo "+cap.tempo;
+  $("#car").innerHTML=cap.imgs.map(n=>`<img src="${im(n)}" alt="${cap.titulo}">`).join("");
+  $("#dots").innerHTML=cap.imgs.length>1?cap.imgs.map((n,i)=>`<i class="${i?"":"on"}"></i>`).join(""):"";
+  $("#car").scrollLeft=0;
+  $("#capItens").innerHTML=cap.itens.map(t=>`<li>${t}</li>`).join("");
+  if(cap.checklist) renderChk(); else $("#capChk").innerHTML="";
+  $("#capOuro").innerHTML=cap.ouro?`<div class="ouro"><div class="k">Dica de ouro</div>${cap.ouro}</div>`:"";
+  if(cap.ferramenta==="comprimento") renderComp(); else $("#capTool").innerHTML="";
+  $("#cprev").disabled=k===0; $("#cnext").disabled=k===L.length-1;
+  show("cap",true); history.replaceState(null,"","#cap"+id);
+}
+$("#car").addEventListener("scroll",()=>{const c=$("#car"),k=Math.round(c.scrollLeft/c.clientWidth);document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i===k))},{passive:true});
+$("#car").addEventListener("click",e=>{ if(e.target.tagName!=="IMG") return; $("#zimg").src=e.target.src; $("#zoom").className="zoom on"; });
+$("#zimg").onclick=()=>$("#zoom").classList.toggle("big");
+$("#zx").onclick=()=>$("#zoom").className="zoom";
+()=>openCap(cap.L[cap.L.indexOf(cap)-1].id); $("#cnext").onclick=()=>openCap(cap.L[cap.L.indexOf(cap)+1].id);
+
+window.appBack=function(){ if($("#zoom").classList.contains("on")){ $("#zx").click(); return true;} if($("#v-cap").classList.contains("on")){ document.querySelector("#tabs button[data-v=aula]").click(); return true;}  if($("#v-caso").classList.contains("on")){ $("#back").click(); return true;} if(!$("#v-casos").classList.contains("on")){ document.querySelector("#tabs button[data-v=casos]").click(); return true;} return false; };
+function route(){
+  const h=location.hash.slice(1);
+  if(/^caso\d$/.test(h)) openCase(+h.slice(4)); else if(/^cap\d+$/.test(h)) openCap(+h.slice(3)); else if(titles[h]) document.querySelector(`#tabs button[data-v=${h}]`).click();
+}
+route(); window.addEventListener("hashchange",route);
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
